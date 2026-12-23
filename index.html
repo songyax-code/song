@@ -1,141 +1,428 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>黄瑾 · 个人教学网站</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鸢尾花 · 彩虹般绽放的优雅之花</title>
+<style>
+  /* ========== 基础与重置 ========== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    background: #faf6f1;
+    color: #33293d;
+    line-height: 1.9;
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* ========== Hero 主视觉 ========== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    background-image: url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GCJpbCK7Mofxgoxfc9XcB7bSnLg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      rgba(250, 246, 241, 0.55) 0%,
+      rgba(150, 120, 190, 0.28) 45%,
+      rgba(90, 70, 130, 0.45) 100%);
+  }
+  .hero-inner { position: relative; z-index: 2; max-width: 880px; }
+  .hero .eyebrow {
+    display: inline-block;
+    letter-spacing: 0.55em;
+    font-size: 15px;
+    color: #5a3f7a;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 8px 22px;
+    border-radius: 30px;
+    margin-bottom: 28px;
+    backdrop-filter: blur(4px);
+  }
+  .hero h1 {
+    font-size: clamp(48px, 9vw, 88px);
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    background: linear-gradient(90deg, #6d3fa8, #3f7fc4, #e0a93a, #d96a9a, #6d3fa8);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: hueFlow 8s linear infinite;
+    margin-bottom: 22px;
+    text-shadow: 0 2px 18px rgba(255, 255, 255, 0.4);
+  }
+  @keyframes hueFlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+  .hero .subtitle {
+    font-size: clamp(16px, 2.4vw, 22px);
+    color: #3d2f52;
+    background: rgba(255, 255, 255, 0.55);
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 16px;
+    backdrop-filter: blur(4px);
+    margin-bottom: 40px;
+  }
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+  .nav-pills a {
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 15px;
+    color: #fff;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 6px 16px rgba(80, 50, 120, 0.25);
+  }
+  .nav-pills a:nth-child(1) { background: linear-gradient(135deg, #7c5cc4, #5a3f96); }
+  .nav-pills a:nth-child(2) { background: linear-gradient(135deg, #3fa3a3, #2f7d8a); }
+  .nav-pills a:nth-child(3) { background: linear-gradient(135deg, #e08a7a, #c9638a); }
+  .nav-pills a:nth-child(4) { background: linear-gradient(135deg, #8bb35a, #6d9448); }
+  .nav-pills a:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(80, 50, 120, 0.35); }
+  .scroll-hint {
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 10px); }
+  }
+
+  /* ========== 通用章节 ========== */
+  section {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+  .section-num {
+    flex: 0 0 auto;
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+  }
+  .section-head h2 {
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .section-head .en {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: #9a8aa8;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  /* 卡片网格 */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 26px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 22px;
+    padding: 30px 28px;
+    box-shadow: 0 10px 30px rgba(90, 60, 120, 0.1);
+    border-top: 5px solid;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(90, 60, 120, 0.18); }
+  .card h3 {
+    font-size: 20px;
+    margin-bottom: 14px;
+    letter-spacing: 0.05em;
+  }
+  .card p { font-size: 15.5px; color: #4a3f55; margin-bottom: 10px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* 章节配色主题 */
+  .theme-purple .section-num { background: linear-gradient(135deg, #7c5cc4, #5a3f96); }
+  .theme-purple .card { border-color: #7c5cc4; }
+  .theme-purple .card h3 { color: #5a3f96; }
+
+  .theme-teal .section-num { background: linear-gradient(135deg, #3fa3a3, #2f7d8a); }
+  .theme-teal .card { border-color: #3fa3a3; }
+  .theme-teal .card h3 { color: #2f7d8a; }
+
+  .theme-rose .section-num { background: linear-gradient(135deg, #e08a7a, #c9638a); }
+  .theme-rose .card { border-color: #e08a7a; }
+  .theme-rose .card h3 { color: #c15a7d; }
+
+  .theme-green .section-num { background: linear-gradient(135deg, #8bb35a, #6d9448); }
+  .theme-green .card { border-color: #8bb35a; }
+  .theme-green .card h3 { color: #5f8640; }
+
+  /* 段落式长文卡片 */
+  .prose {
+    background: #fff;
+    border-radius: 22px;
+    padding: 36px 34px;
+    box-shadow: 0 10px 30px rgba(90, 60, 120, 0.1);
+  }
+  .prose p { font-size: 16px; color: #43384f; margin-bottom: 16px; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose .lead { font-size: 17.5px; color: #2f2538; }
+
+  /* 多彩分隔装饰 */
+  .divider {
+    max-width: 1080px;
+    margin: 0 auto;
+    height: 10px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #7c5cc4, #3fa3a3, #e0a93a, #e08a7a, #8bb35a, #7c5cc4);
+    background-size: 200% 100%;
+    animation: hueFlow 10s linear infinite;
+    opacity: 0.8;
+  }
+
+  /* ========== 页脚 ========== */
+  footer {
+    text-align: center;
+    padding: 50px 24px 40px;
+    background: linear-gradient(135deg, #4a3568, #6d5aa8 55%, #3f7d8a);
+    color: #f3ecf8;
+  }
+  footer .big { font-size: 26px; letter-spacing: 0.3em; margin-bottom: 10px; }
+  footer p { font-size: 14px; opacity: 0.85; letter-spacing: 0.1em; }
+
+  /* 回到顶部 */
+  #backTop {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c5cc4, #3fa3a3);
+    color: #fff;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 50;
+  }
+  #backTop.show { opacity: 1; pointer-events: auto; }
+  #backTop:hover { transform: translateY(-4px); }
+
+  /* 滚动进入动画 */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    section { padding: 56px 18px; }
+    .prose { padding: 26px 22px; }
+    .card { padding: 24px 22px; }
+  }
+</style>
 </head>
 <body>
 
-  <!-- 导航栏 -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-inner">
-      <a href="#home" class="nav-logo">
-        <span class="nav-badge">H</span>
-        <span class="nav-name">黄瑾<em>.HJ</em></span>
-      </a>
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="#home" class="nav-link active">首页</a></li>
-        <li><a href="#about" class="nav-link">关于我</a></li>
-        <li><a href="#courses" class="nav-link">我的课程</a></li>
-        <li><a href="#stats" class="nav-link">数据统计</a></li>
-        <li><a href="#contact" class="nav-link">联系方式</a></li>
-      </ul>
-      <button class="nav-toggle" id="navToggle" aria-label="打开菜单">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- 首屏 -->
-  <section class="hero reveal" id="home">
+  <!-- ========== Hero 主视觉 ========== -->
+  <header class="hero">
     <div class="hero-inner">
-      <div class="hero-text">
-        <p class="hero-tag">郑州信息科技职业学院 · 信息工程与人工智能</p>
-        <h1 class="hero-name">黄瑾</h1>
-        <p class="hero-desc">面向网络安全运维、防护与应急处置，培养能实操落实信息系统安全保障</p>
-        <div class="hero-btns">
-          <a href="#courses" class="btn btn-primary">查看课程</a>
-          <a href="#contact" class="btn btn-ghost">联系我</a>
-        </div>
+      <span class="eyebrow">IRIS · 彩虹之花</span>
+      <h1>鸢尾花</h1>
+      <p class="subtitle">花形似蝶，色泽如霓；在山野与庭院间，舒展一场优雅的绽放</p>
+    </div>
+    <nav class="nav-pills">
+      <a href="#overview">植物学概述</a>
+      <a href="#habit">生长与分布</a>
+      <a href="#culture">花语与文化</a>
+      <a href="#variety">品种与用途</a>
+    </nav>
+    <div class="scroll-hint">向下浏览</div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- ========== 第一部分：植物学概述 ========== -->
+  <section id="overview" class="theme-purple reveal">
+    <div class="section-head">
+      <div class="section-num">壹</div>
+      <h2>植物学概述与形态特征<span class="en">BOTANICAL OVERVIEW</span></h2>
+    </div>
+    <div class="prose">
+      <p class="lead">鸢尾是鸢尾科鸢尾属（学名：<em>Iris</em>）多年生草本植物的统称。属名 Iris 源自希腊语，意为“彩虹”，正是因为鸢尾花色缤纷、如同雨后彩虹一般绚丽，因而得名。全世界鸢尾属植物约有三百余种，广泛分布于北半球的温带地区，是一类兼具自然野趣与园林观赏价值的宿根花卉。</p>
+      <p>鸢尾的地下部分为粗壮的根状茎或鳞茎，根茎匍匐或斜向伸展，节与节之间界限分明；从根茎上生出纤细而密集的须根，扎入土壤之中，并可随着生长在土面下横向蔓延，逐年形成丛状株群。</p>
+      <p>叶片多自基部丛生，呈剑形或狭长条形，质地坚韧挺拔，基部相互抱合成鞘状，叶面具有平行叶脉，常覆有一层淡淡的白粉而呈灰绿色；叶片排成两列，整体如扇形般向外展开，即便在未开花时，叶丛也具有舒展利落的线条美感。</p>
+      <p>花茎从叶丛中抽出，直立挺立，部分品种带有分枝，茎顶着生一朵至数朵花。鸢尾的花被片共有六枚，分为内外两轮：外轮三枚较大，常向下垂落或反折，称为“垂瓣”，瓣面中央往往长有鸡冠状、髯毛状或须毛状的附属物；内轮三枚相对较小，直立或呈拱形向上，称为“旗瓣”。花中雄蕊三枚，花柱分枝三枚，同样呈花瓣状，色彩艳丽，微微覆盖在雄蕊之上，这也是鸢尾花最具辨识度的结构之一。</p>
+      <p>花朵凋谢之后，会结出长椭圆形、带有棱脊的蒴果；果实成熟时沿棱开裂，内部包含多枚扁平的种子，可借助风力或水流散落繁殖。</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ========== 第二部分：生长习性与分布 ========== -->
+  <section id="habit" class="theme-teal reveal">
+    <div class="section-head">
+      <div class="section-num">贰</div>
+      <h2>生长习性与地理分布<span class="en">GROWTH HABIT & DISTRIBUTION</span></h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>光照条件</h3>
+        <p>鸢尾喜爱阳光充足的环境，同时也能够耐受一定程度的半阴；但若长期处于荫蔽之处，植株会茎叶徒长、开花数量减少，花色也会变得寡淡。因此栽植时宜选择向阳、通风良好的位置。</p>
       </div>
-      <div class="hero-img">
-        <div class="hero-img-box"></div>
+      <div class="card">
+        <h3>温度与耐寒</h3>
+        <p>多数鸢尾品种耐寒性较强，地下根茎可以在露地安全越冬，适宜在冷凉的气候中生长；入夏之后高温到来，植株往往进入休眠状态，地上部分逐渐枯黄，等待下一个生长周期。</p>
+      </div>
+      <div class="card">
+        <h3>土壤要求</h3>
+        <p>偏好疏松肥沃、排水良好、富含腐殖质的沙质壤土，最忌土壤积水黏重；土壤酸碱度以中性至微碱性较为适宜。不同类群对水分的要求差异明显：根茎类品种较为耐旱，而湿地型鸢尾则喜湿润，甚至可以生长在浅水环境中。</p>
+      </div>
+      <div class="card">
+        <h3>水分管理</h3>
+        <p>在生长季节应保持土壤湿润，花期前后不宜过于干旱；进入休眠期后则要减少浇水，避免根茎长期泡在潮湿土壤中而腐烂。日常养护中，排水与通风比盲目浇水更为重要。</p>
+      </div>
+      <div class="card">
+        <h3>自然分布</h3>
+        <p>原生鸢尾主要分布于欧洲、亚洲与北美洲的温带区域。在中国境内，野生鸢尾多见于西南、西北以及东北的山地，常生长在林缘、草坡、河谷、滩涂与沼泽湿地等地带，随品种不同而适应干燥或湿润的生境。</p>
+      </div>
+      <div class="card">
+        <h3>引种栽培</h3>
+        <p>经过长期的引种与园艺培育，鸢尾如今已成为世界园林中普遍栽植的宿根花卉，从庭院花境到公园水景，从岩石园到切花生产，都能见到它修长优雅的身影。</p>
       </div>
     </div>
   </section>
 
-  <!-- 关于我 -->
-  <section class="section about reveal" id="about">
-    <div class="section-inner">
-      <h2 class="section-title">关于我</h2>
-      <div class="about-grid">
-        <div class="about-card">
-          <p>我是黄瑾，任教于郑州信息科技职业学院信息工程与人工智能院系。两年来专注于网络安全方向的教学与实践，致力于把攻防对抗、等级保护、应急响应等真实场景带进课堂。</p>
-          <p>我相信“能动手、会落地”才是安全人才的底色。课堂上我带着学生从环境搭建到攻防演练一步步走通，让知识变成手上真实的技能。</p>
-        </div>
-        <ul class="about-tags">
-          <li>网络攻防</li>
-          <li>等级保护</li>
-          <li>应急响应</li>
-          <li>安全运维</li>
-          <li>前端实训</li>
-          <li>实操教学</li>
-        </ul>
+  <div class="divider"></div>
+
+  <!-- ========== 第三部分：花语与文化象征 ========== -->
+  <section id="culture" class="theme-rose reveal">
+    <div class="section-head">
+      <div class="section-num">叁</div>
+      <h2>花语、文化象征与历史渊源<span class="en">FLORAL LANGUAGE & CULTURE</span></h2>
+    </div>
+    <div class="prose">
+      <p class="lead">在花语的世界里，鸢尾总体象征着希望、信仰与智慧。不同颜色的鸢尾又各有寓意：紫色代表尊贵与浪漫，蓝色代表信念与温柔，白色代表纯真与圣洁，黄色代表友谊与热情；而一株之上花色斑斓的品种，则寓意着缤纷多彩的生活。</p>
+      <p>鸢尾花茎挺拔修长，花姿轻盈舒展，常被视为优雅、力量与自由的象征。花瓣状的花柱向四周张开，姿态既端庄又洒脱，因此在艺术与装饰作品中，常被用来表达对美好事物的向往，以及高贵脱俗的气质。</p>
+      <p>早在古埃及时期，鸢尾就被雕刻在宫殿与陵墓的壁画之上，与莲花、棕榈并列为重要的植物纹饰，象征着王权、力量，以及对永生的祈愿。尼罗河畔的文明将这一挺拔的花形带入了建筑与墓室装饰之中。</p>
+      <p>在欧洲，鸢尾的形象与法国王室紧密相连。法国王室徽章中著名的“金百合”（fleur-de-lis），实际上便脱胎于鸢尾花的造型；自中世纪起，它成为法国王权与荣光的标志，象征纯洁、光明与国家的团结，这一图案至今仍出现在许多城市与军团的徽章之中。</p>
+      <p>由于色彩绚丽、姿态优雅，鸢尾也一直备受画家喜爱。荷兰画家梵高晚年在法国圣雷米创作的《鸢尾花》是传世名作，成片花朵在画布上蓬勃舒展，笔触奔放而富有生命力，成为后印象派绘画中的经典意象。</p>
+      <p>在中国传统文化中，鸢尾古称“乌园”，也因花形似蝶而被称为“蓝蝴蝶”。它多生长于山野溪畔，清幽自在，古代诗文与园艺笔记中多有吟咏，寄托着人们对淡泊、自在生活的向往，是中国本土颇具山野气息的传统花卉之一。</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ========== 第四部分：品种分类与用途 ========== -->
+  <section id="variety" class="theme-green reveal">
+    <div class="section-head">
+      <div class="section-num">肆</div>
+      <h2>品种分类与观赏应用价值<span class="en">VARIETIES & USES</span></h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>根茎类鸢尾</h3>
+        <p>以粗壮的根状茎进行繁殖，依附属物形态可分为有髯鸢尾、无髯鸢尾、饰冠鸢尾等类群。多数品种喜爱向阳干燥的环境，株丛丰满、花量稳定，是园林花境与宿根花坛中的主力材料。</p>
+      </div>
+      <div class="card">
+        <h3>鳞茎类鸢尾</h3>
+        <p>地下部分为鳞茎，代表类群有荷兰鸢尾、西班牙鸢尾等。其花茎挺拔直立，花色艳丽规整，花期集中在春末夏初，是商品切花生产中十分常见的一类。</p>
+      </div>
+      <div class="card">
+        <h3>代表性知名品种</h3>
+        <p>德国鸢尾花大色艳，垂瓣上生有明显须毛；西伯利亚鸢尾纤细清秀，耐湿耐寒；花菖蒲（玉蝉花）喜水湿，花型硕大丰满；燕子花洁白素雅，姿态轻盈；荷兰鸢尾切花品种丰富，蓝、紫、白、黄各色俱全。</p>
+      </div>
+      <div class="card">
+        <h3>园林造景应用</h3>
+        <p>鸢尾广泛用于花境、花坛、庭院丛植、岩石园以及水景、湿地造景。低矮品种可作地被覆盖，高秆品种可作为花境背景；成片栽植时，能够形成一片蓝紫色交织、气势舒展的花海景观。</p>
+      </div>
+      <div class="card">
+        <h3>切花与花艺</h3>
+        <p>鸢尾花茎修长、花型别致，是优良的切花材料，常与玫瑰、百合、绣球、洋桔梗等搭配，用于日常花艺设计、婚礼布置与庆典装饰，为作品增添一份挺拔与优雅的线条感。</p>
+      </div>
+      <div class="card">
+        <h3>其他价值</h3>
+        <p>部分根茎类鸢尾的根茎可提取香料，用于香水与日用调香；某些传统品种在民间入药，具有消炎等用途。此外，鸢尾适应性强、养护粗放，也是水土保持与生态修复中可选用的宿根植物之一。</p>
       </div>
     </div>
   </section>
 
-  <!-- 我的课程 -->
-  <section class="section courses reveal" id="courses">
-    <div class="section-inner">
-      <h2 class="section-title">我的课程</h2>
-      <div class="course-grid">
-        <div class="course-card">
-          <span class="course-num">01</span>
-          <h3>网络攻防</h3>
-          <p>从攻击与防御双视角出发，讲解常见漏洞原理、渗透测试流程与防护加固手段，训练实战对抗思维。</p>
-        </div>
-        <div class="course-card">
-          <span class="course-num">02</span>
-          <h3>网站前端设计与制作实训</h3>
-          <p>以项目驱动方式，从页面结构、样式布局到交互实现，完成一个完整的前端作品，夯实工程实操能力。</p>
-        </div>
-        <div class="course-card">
-          <span class="course-num">03</span>
-          <h3>网络安全技术</h3>
-          <p>系统梳理网络安全基础理论与关键技术，涵盖协议安全、访问控制、加密应用与安全运维实践。</p>
-        </div>
-        <div class="course-card">
-          <span class="course-num">04</span>
-          <h3>网络安全等级保护</h3>
-          <p>解读等级保护标准与实施流程，结合定级、备案、建设整改与测评，培养合规落地的安全治理能力。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 数据统计 -->
-  <section class="section stats reveal" id="stats">
-    <div class="section-inner">
-      <h2 class="section-title">数据统计</h2>
-      <div class="stats-grid">
-        <div class="stat-item">
-          <span class="stat-num" data-target="2">0</span>
-          <span class="stat-unit">年</span>
-          <p class="stat-label">从教年限</p>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num" data-target="4">0</span>
-          <span class="stat-unit">门</span>
-          <p class="stat-label">主讲课程</p>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num" data-target="100">0</span>
-          <span class="stat-unit">%</span>
-          <p class="stat-label">实操导向</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 联系方式 -->
-  <section class="section contact reveal" id="contact">
-    <div class="section-inner">
-      <h2 class="section-title">联系方式</h2>
-      <div class="contact-box">
-        <p class="contact-line">邮箱</p>
-        <a class="contact-mail" href="mailto:3618056165@qq.com">3618056165@qq.com</a>
-        <p class="contact-note">欢迎交流课程设计、实训方案与网络安全教学心得。</p>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <p>黄瑾 · 郑州信息科技职业学院 · 信息工程与人工智能</p>
+  <!-- ========== 页脚 ========== -->
+  <footer>
+    <div class="big">鸢尾 · IRIS</div>
+    <p>彩虹般绽放的优雅之花 · 愿每一朵舒展的花瓣，都带来希望与明亮</p>
   </footer>
 
-  <script src="script.js"></script>
+  <button id="backTop" title="回到顶部">↑</button>
+
+  <script>
+    // 滚动进入动画
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // 回到顶部按钮
+    const backTop = document.getElementById("backTop");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 400) {
+        backTop.classList.add("show");
+      } else {
+        backTop.classList.remove("show");
+      }
+    });
+    backTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
 </body>
 </html>
