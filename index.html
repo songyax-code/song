@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>黄瑾 · 个人教学网站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 导航栏 -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="nav-badge">H</span>
+        <span class="nav-name">黄瑾<em>.HJ</em></span>
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active">首页</a></li>
+        <li><a href="#about" class="nav-link">关于我</a></li>
+        <li><a href="#courses" class="nav-link">我的课程</a></li>
+        <li><a href="#stats" class="nav-link">数据统计</a></li>
+        <li><a href="#contact" class="nav-link">联系方式</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 首屏 -->
+  <section class="hero reveal" id="home">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="hero-tag">郑州信息科技职业学院 · 信息工程与人工智能</p>
+        <h1 class="hero-name">黄瑾</h1>
+        <p class="hero-desc">面向网络安全运维、防护与应急处置，培养能实操落实信息系统安全保障</p>
+        <div class="hero-btns">
+          <a href="#courses" class="btn btn-primary">查看课程</a>
+          <a href="#contact" class="btn btn-ghost">联系我</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <div class="hero-img-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于我 -->
+  <section class="section about reveal" id="about">
+    <div class="section-inner">
+      <h2 class="section-title">关于我</h2>
+      <div class="about-grid">
+        <div class="about-card">
+          <p>我是黄瑾，任教于郑州信息科技职业学院信息工程与人工智能院系。两年来专注于网络安全方向的教学与实践，致力于把攻防对抗、等级保护、应急响应等真实场景带进课堂。</p>
+          <p>我相信“能动手、会落地”才是安全人才的底色。课堂上我带着学生从环境搭建到攻防演练一步步走通，让知识变成手上真实的技能。</p>
+        </div>
+        <ul class="about-tags">
+          <li>网络攻防</li>
+          <li>等级保护</li>
+          <li>应急响应</li>
+          <li>安全运维</li>
+          <li>前端实训</li>
+          <li>实操教学</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 我的课程 -->
+  <section class="section courses reveal" id="courses">
+    <div class="section-inner">
+      <h2 class="section-title">我的课程</h2>
+      <div class="course-grid">
+        <div class="course-card">
+          <span class="course-num">01</span>
+          <h3>网络攻防</h3>
+          <p>从攻击与防御双视角出发，讲解常见漏洞原理、渗透测试流程与防护加固手段，训练实战对抗思维。</p>
+        </div>
+        <div class="course-card">
+          <span class="course-num">02</span>
+          <h3>网站前端设计与制作实训</h3>
+          <p>以项目驱动方式，从页面结构、样式布局到交互实现，完成一个完整的前端作品，夯实工程实操能力。</p>
+        </div>
+        <div class="course-card">
+          <span class="course-num">03</span>
+          <h3>网络安全技术</h3>
+          <p>系统梳理网络安全基础理论与关键技术，涵盖协议安全、访问控制、加密应用与安全运维实践。</p>
+        </div>
+        <div class="course-card">
+          <span class="course-num">04</span>
+          <h3>网络安全等级保护</h3>
+          <p>解读等级保护标准与实施流程，结合定级、备案、建设整改与测评，培养合规落地的安全治理能力。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据统计 -->
+  <section class="section stats reveal" id="stats">
+    <div class="section-inner">
+      <h2 class="section-title">数据统计</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-num" data-target="2">0</span>
+          <span class="stat-unit">年</span>
+          <p class="stat-label">从教年限</p>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="4">0</span>
+          <span class="stat-unit">门</span>
+          <p class="stat-label">主讲课程</p>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="100">0</span>
+          <span class="stat-unit">%</span>
+          <p class="stat-label">实操导向</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系方式 -->
+  <section class="section contact reveal" id="contact">
+    <div class="section-inner">
+      <h2 class="section-title">联系方式</h2>
+      <div class="contact-box">
+        <p class="contact-line">邮箱</p>
+        <a class="contact-mail" href="mailto:3618056165@qq.com">3618056165@qq.com</a>
+        <p class="contact-note">欢迎交流课程设计、实训方案与网络安全教学心得。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>黄瑾 · 郑州信息科技职业学院 · 信息工程与人工智能</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
